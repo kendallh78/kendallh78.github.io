@@ -66,14 +66,8 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project { border: 1px solid var(--line); background: var(--cream); min-width: 0; }
 .project-image { aspect-ratio: 1.7; }
-.project-image-autopsy { display: grid; place-items: center; padding: 1rem; background: var(--blush); }
-.autopsy-preview { width: min(100%, 26rem); padding: clamp(.85rem, 2vw, 1.35rem); border: 1px solid var(--line); background: var(--cream); }
-.autopsy-preview dl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .15rem .55rem; margin: .7rem 0 0; }
-.autopsy-preview dl > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
-.autopsy-preview dl > div:last-of-type { grid-column: 3; }
-.autopsy-preview dl::after { content: "→" / ""; grid-area: 2 / 2; align-self: center; color: var(--berry); }
-.autopsy-preview dt { font-size: .75rem; line-height: 1.35; }
-.autopsy-preview dd { margin: 0; color: var(--berry); font-size: clamp(1.15rem, 3vw, 2.25rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.project-image-autopsy { display: grid; place-items: center; background: #f4efe7; }
+.project-image-autopsy img { display: block; width: 100%; height: auto; }
 .project-image-paper { background: #f0d5dd; display: grid; place-items: center; padding: 1rem; }
 .project-image-paper img { display: block; width: 100%; max-height: 100%; object-fit: contain; }
 .project-copy { display: grid; align-content: start; gap: .65rem; padding: 1rem 1.1rem 1.3rem; }
