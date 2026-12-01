@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kendall Haddigan’s portfolio of data science, machine learning, and software engineering.">
   <title>Kendall Haddigan | Data Science, Machine Learning &amp; Software Engineering</title>
-  <link rel="stylesheet" href="./styles.css?v=model-autopsy-rose">
+  <link rel="stylesheet" href="./styles.css?v=model-autopsy-recovery">
   <script src="./portfolio.js" defer></script>
 </head>
 <body>
@@ -36,14 +36,25 @@
       <div class="section-heading"><h2 id="work-title">Selected projects</h2></div>
       <div class="project-grid">
         <article class="project project-autopsy">
-          <div class="project-image project-image-autopsy" role="img" aria-label="The LLM identifies a locked account. Preprocessing produces an invalid issue ID. The routing step sends this ticket to human review.">
+          <div class="project-image project-image-autopsy" role="img" aria-label="The LLM identifies a locked account. Model Autopsy isolates an invalid issue ID to preprocessing. Restoring the ID recovers automatic handling for this ticket.">
             <p class="request"><small>Support ticket</small><strong>“My account is locked.”</strong></p>
             <div>
-              <div class="step-notes"><span class="issue-note">Issue identified</span><span class="fault-note">Invalid issue ID</span></div>
+              <div class="step-notes">
+                <span class="issue-note">Issue identified</span>
+                <div class="note-window">
+                  <div class="note-slide identified-slide"><span class="fault-note">Defect identified</span></div>
+                  <div class="note-slide isolated-slide"><span class="fault-note">Cause isolated</span></div>
+                  <div class="note-slide recovered-slide"><span class="fault-note recovered">Recovered</span></div>
+                </div>
+              </div>
               <ol class="flow">
                 <li>Ticket</li>
                 <li>LLM</li>
-                <li class="failed-step">Preprocess</li>
+                <li class="preprocess">
+                  <span class="preprocess-mark fault" aria-hidden="true">×</span>
+                  <span class="preprocess-mark fixed" aria-hidden="true">✓</span>
+                  <span>Preprocess</span>
+                </li>
                 <li>Route</li>
               </ol>
               <div class="routes"><span class="automate">Automate</span><span class="review">Human review</span></div>

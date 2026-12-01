@@ -66,7 +66,12 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project { border: 1px solid var(--line); background: var(--cream); min-width: 0; }
 .project-image { aspect-ratio: 1.7; }
-.project-autopsy { --autopsy-art: #f1d5dd; --autopsy-fault: #963f35; }
+.project-autopsy {
+  --autopsy-art: #f1d5dd;
+  --autopsy-fault: #963f35;
+  --autopsy-recovered: #225b48;
+  --autopsy-recovered-fill: #edf5ee;
+}
 .project-image-autopsy {
   display: grid;
   align-content: center;
@@ -93,23 +98,35 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .project-autopsy .step-notes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
+  align-items: center;
   margin: 0 0 .55rem;
   text-align: center;
   font-size: .72rem;
   line-height: 1.3;
 }
 .project-autopsy .issue-note { grid-column: 2; padding-inline: .15rem; color: var(--skill-plum); }
+.project-autopsy .note-window {
+  grid-area: 1 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.project-autopsy .note-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.project-autopsy .note-slide:not(.recovered-slide) { transform: translateY(100%); }
 .project-autopsy .fault-note {
-  grid-column: 3;
-  justify-self: center;
-  margin: 0 .1rem;
-  padding: .22rem .4rem;
+  padding: .22rem .28rem;
   color: var(--autopsy-fault);
   background: color-mix(in srgb, var(--autopsy-fault) 9%, var(--autopsy-art));
   border-radius: .3rem;
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
+.project-autopsy .recovered { color: var(--autopsy-recovered); background: var(--autopsy-recovered-fill); }
 .project-autopsy .flow {
   position: relative;
   display: grid;
@@ -127,7 +144,7 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   border-top: 2px solid var(--berry);
   transform-origin: left center;
 }
-.project-autopsy .flow::after { inset-inline-start: calc(62.5% + 10px); width: calc(25% - 10px); border-top-style: dashed; }
+.project-autopsy .flow::after { inset-inline-start: 62.5%; width: 25%; border-color: var(--autopsy-recovered); }
 .project-autopsy .flow li { position: relative; z-index: 1; min-width: 0; text-align: center; font-size: clamp(.7rem, 2vw, .9rem); font-weight: 650; }
 .project-autopsy .flow li::before {
   content: "";
@@ -139,16 +156,20 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   border-radius: 50%;
   background: var(--autopsy-art);
 }
-.project-autopsy .flow .failed-step::before {
-  content: "×" / "";
-  display: grid;
-  place-items: center;
-  color: var(--autopsy-fault);
-  border-color: var(--autopsy-fault);
-  font-size: .75rem;
-  line-height: .75;
+.project-autopsy .preprocess { display: grid; justify-items: center; align-content: start; }
+.project-autopsy .flow .preprocess::before {
+  grid-area: 1 / 1;
+  border-color: var(--autopsy-recovered);
+  background: var(--autopsy-recovered-fill);
 }
-.project-autopsy .flow li:last-child::before { background: var(--berry); }
+.project-autopsy .preprocess-mark {
+  grid-area: 1 / 1;
+  line-height: 14px;
+  font-size: .72rem;
+  color: var(--autopsy-recovered);
+}
+.project-autopsy .preprocess-mark.fault { color: var(--autopsy-fault); opacity: 0; }
+.project-autopsy .flow li:last-child::before { background: var(--autopsy-recovered); border-color: var(--autopsy-recovered); }
 .project-autopsy .routes {
   position: relative;
   display: grid;
@@ -163,27 +184,50 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   left: 62.5%;
   width: 25%;
   height: .9rem;
-  border-top: 1px solid var(--berry);
-  border-left: 1px solid var(--berry);
+  border-top: 2px solid var(--autopsy-recovered);
+  border-left: 2px solid var(--autopsy-recovered);
 }
-.project-autopsy .routes::after { content: ""; position: absolute; inset: 0 auto auto 87.5%; height: 1.45rem; border-left: 2px solid var(--berry); }
+.project-autopsy .routes::after { content: ""; position: absolute; inset: 0 auto auto 87.5%; height: 1.45rem; border-left: 2px solid var(--skill-plum); }
 .project-autopsy .routes span { z-index: 1; justify-self: center; padding: .3rem .4rem; border-radius: .32rem; background: var(--cream); color: var(--skill-plum); text-align: center; font-size: .72rem; font-weight: 600; line-height: 1.25; }
-.project-autopsy .routes .automate { grid-column: 3; }
-.project-autopsy .routes .review { grid-column: 4; background: color-mix(in srgb, var(--berry) 12%, var(--cream)); color: var(--berry); }
+.project-autopsy .routes .automate { grid-column: 3; color: var(--autopsy-recovered); background: var(--autopsy-recovered-fill); }
+.project-autopsy .routes .review { grid-column: 4; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-autopsy {
+    --defect-at: 1.24s;
+    --isolation-at: 2.34s;
+    --recovery-at: 3.44s;
+    --label-roll: .24s;
+    --recovered-at: calc(var(--recovery-at) + var(--label-roll));
+    --trace-to-route-at: 4.19s;
+    --route-at: 4.53s;
+  }
   .project-autopsy:hover .request { animation: autopsy-ticket-entry .34s ease-out both; }
   .project-autopsy:hover .flow::before { animation: autopsy-trace .9s .34s linear both; }
-  .project-autopsy:hover .flow::after { animation: autopsy-trace .34s 1.64s linear both; }
+  .project-autopsy:hover .flow::after { animation: autopsy-trace .34s var(--trace-to-route-at) linear both; }
   .project-autopsy .flow li:nth-child(1) { --arrival: .34s; }
   .project-autopsy .flow li:nth-child(2) { --arrival: .78s; }
-  .project-autopsy .flow li:nth-child(4) { --arrival: 1.98s; }
-  .project-autopsy:hover .flow li::before { animation: autopsy-node .26s var(--arrival) ease-out both; }
-  .project-autopsy:hover .flow .failed-step::before { animation: autopsy-fault .34s 1.24s ease-out both; }
-  .project-autopsy:hover .flow li:last-child::before { animation-name: autopsy-route-node; }
-  .project-autopsy:hover .issue-note { animation: autopsy-destinations .19s .78s ease-out both; }
-  .project-autopsy:hover .fault-note { animation: autopsy-destinations .19s 1.24s ease-out both; }
-  .project-autopsy:hover .routes { animation: autopsy-destinations .22s 2.04s ease-out both; }
-  .project-autopsy:hover .review { animation: autopsy-review .28s 2.26s ease-out both; }
+  .project-autopsy:hover .flow li:nth-child(-n+2)::before { animation: autopsy-node .26s var(--arrival) ease-out both; }
+  .project-autopsy:hover .flow .preprocess::before {
+    border-color: var(--berry);
+    background: var(--autopsy-art);
+    animation: autopsy-preprocess calc(var(--recovered-at) - var(--defect-at)) var(--defect-at) steps(1, end) forwards;
+  }
+  .project-autopsy:hover .flow li:last-child::before { animation: autopsy-route-node .26s var(--route-at) ease-out both; }
+  .project-autopsy:hover .issue-note { animation: autopsy-reveal .19s .78s ease-out both; }
+  .project-autopsy:hover .identified-slide {
+    animation:
+      autopsy-roll-in var(--label-roll) var(--defect-at) ease-in-out both,
+      autopsy-roll-out var(--label-roll) var(--isolation-at) ease-in-out forwards;
+  }
+  .project-autopsy:hover .isolated-slide {
+    animation:
+      autopsy-roll-in var(--label-roll) var(--isolation-at) ease-in-out both,
+      autopsy-roll-out var(--label-roll) var(--recovery-at) ease-in-out forwards;
+  }
+  .project-autopsy:hover .recovered-slide { animation: autopsy-roll-in var(--label-roll) var(--recovery-at) ease-in-out both; }
+  .project-autopsy:hover .preprocess-mark.fault { animation: autopsy-hold calc(var(--recovered-at) - var(--defect-at)) var(--defect-at) steps(1, end) forwards; }
+  .project-autopsy:hover .preprocess-mark.fixed { animation: autopsy-reveal 0s var(--recovered-at) both; }
+  .project-autopsy:hover .routes { animation: autopsy-destinations .22s var(--route-at) ease-out both; }
 }
 @keyframes autopsy-ticket-entry {
   from { opacity: 0; transform: translateX(-.65rem); }
@@ -198,18 +242,29 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   38% { transform: scale(1.24); background: var(--berry); }
 }
 @keyframes autopsy-route-node {
-  0% { transform: scale(1); background: var(--autopsy-art); }
-  38% { transform: scale(1.24); background: var(--berry); }
-  100% { transform: scale(1); background: var(--berry); }
+  0% { transform: scale(1); background: var(--autopsy-art); border-color: var(--berry); }
+  38% { transform: scale(1.24); background: var(--autopsy-recovered); border-color: var(--autopsy-recovered); }
+  100% { transform: scale(1); background: var(--autopsy-recovered); border-color: var(--autopsy-recovered); }
 }
-@keyframes autopsy-fault {
-  0% { color: transparent; border-color: var(--berry); transform: scale(1); }
-  40% { color: var(--autopsy-fault); border-color: var(--autopsy-fault); transform: scale(1.24); }
-  100% { color: var(--autopsy-fault); border-color: var(--autopsy-fault); transform: scale(1); }
+@keyframes autopsy-preprocess {
+  from { border-color: var(--autopsy-fault); background: var(--autopsy-art); }
+  to { border-color: var(--autopsy-recovered); background: var(--autopsy-recovered-fill); }
 }
-@keyframes autopsy-review {
-  from { background: var(--cream); color: var(--skill-plum); }
-  to { background: color-mix(in srgb, var(--berry) 12%, var(--cream)); color: var(--berry); }
+@keyframes autopsy-roll-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes autopsy-roll-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+@keyframes autopsy-hold {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes autopsy-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes autopsy-destinations {
   from { opacity: 0; transform: translateY(.3rem); }
