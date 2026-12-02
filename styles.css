@@ -324,6 +324,8 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   text-decoration: none;
 }
 .project-arrow:hover { color: var(--plum); text-decoration: underline; }
+.project-satellite .project-copy { position: relative; }
+.project-satellite .project-arrow::after { content: ""; position: absolute; inset: 0; }
 @media (pointer: coarse) {
   .project-copy .project-arrow { width: 2.75rem; min-height: 2.75rem; }
 }
@@ -415,6 +417,11 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .case-header h1 { font-size: clamp(3.3rem, 9vw, 7rem); line-height: .95; }
 .case-study figure { width: min(100%, 46rem); }
 .case-image { aspect-ratio: 1.32; border: 1px solid var(--line); }
+.case-slide-player { position: relative; padding-bottom: 36px; }
+.case-slide-player::before { content: ""; display: block; aspect-ratio: 16 / 9; }
+.case-slide-player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.case-slide-player::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--berry); pointer-events: none; }
+.case-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem 2rem; }
 .case-study figcaption { padding-top: .55rem; }
 .case-study figcaption p { margin-top: .6rem; }
 .case-method { max-width: 46rem; padding-block: 2rem; }
