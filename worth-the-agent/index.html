@@ -325,6 +325,11 @@ body { overflow-x: clip; }
   text-underline-offset: .22em;
 }
 .hero .textlink { display: inline-block; color: var(--ink); padding: 6px 0; }
+.portfolio-back { flex: none; }
+@media (max-width: 420px) {
+  .top { height: auto; min-height: 75px; flex-wrap: wrap; gap: 0 12px; padding-block: 8px; }
+}
+
 
 #workbench .section-head > div { min-width: 0; container-type: inline-size; }
 #workbench .section-head h2 { font-size: clamp(1.65rem, 12cqi, 5rem); }
@@ -339,7 +344,10 @@ body { overflow-x: clip; }
 }
 </style>
 </head><body>
-<div class="wrap"><header class="top"><a class="brand" href="#top"><span class="brandmark"></span> EVALUATION INTEGRITY LAB</a></header>
+<div class="wrap"><header class="top">
+  <a class="brand" href="#top"><span class="brandmark"></span> EVALUATION INTEGRITY LAB</a>
+  <a class="chapter-back portfolio-back" href="../#worth-the-agent-project">← Back to portfolio</a>
+</header>
 <nav class="journey-nav" aria-label="Experiment chapters">
   <a href="#top" aria-current="location"><span aria-hidden="true">01</span><span>The question</span></a>
   <a href="#backblaze"><span aria-hidden="true">02</span><span>Backblaze</span></a>
