@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kendall Haddigan’s portfolio of data science, machine learning, and software engineering.">
   <title>Kendall Haddigan | Data Science, Machine Learning &amp; Software Engineering</title>
-  <link rel="stylesheet" href="./styles.css?v=project-skill-pills">
+  <link rel="stylesheet" href="./styles.css?v=travel-tile">
   <script src="./portfolio.js" defer></script>
+  <script type="module" src="./so-where-tile.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,8 +98,9 @@
           </div>
         </article>
         <article class="project" id="so-where-project">
-          <div class="project-image project-image-agent">
-            <img src="./images/so-where.png" width="960" height="564" alt="Dotted world map with Central Asia highlighted in lime." loading="lazy">
+          <div class="project-image project-image-travel">
+            <img src="./images/so-where.png" width="960" height="564" alt="" loading="lazy">
+            <canvas id="so-where-animation" aria-hidden="true" hidden></canvas>
           </div>
           <div class="project-copy">
             <p class="eyebrow">Travel Search · Route Planning · Fare Comparison</p>
