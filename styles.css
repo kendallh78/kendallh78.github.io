@@ -35,6 +35,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid
 .site-header nav { gap: .25rem; }
 .home-link, .header-icon-link { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--skill-plum); }
 .home-link:hover, .header-icon-link:hover { color: var(--berry); }
+.home-link img { color-scheme: light; }
 .home-link svg, .header-icon-link svg { display: block; width: 1.4rem; height: 1.4rem; }
 .header-icon-link[aria-label="Projects"] svg { width: 1.25rem; height: 1.25rem; }
 .header-icon-link[aria-label="GitHub"] svg { width: 1.0625rem; height: 1.0625rem; }
