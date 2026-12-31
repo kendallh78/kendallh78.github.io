@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KH">
-  <style>
-    path { fill: #92264E }
-    @media (prefers-color-scheme: dark) { path { fill: #F1D5DD } }
-  </style>
-  <path fill="#92264E" d="M1 9H16V11Q12 11 12 15V30L26 15Q29 11 24 11V9H40V11Q36 11 36 15V30H52V15Q52 11 48 11V9H63V11Q59 11 59 15V49Q59 53 63 53V55H48V53Q52 53 52 49V34H36V49Q36 53 40 53V55H20V53Q24 53 21 49L12 35V49Q12 53 16 53V55H1V53Q5 53 5 49V15Q5 11 1 11ZM29 17L17 30L29 47Z" fill-rule="evenodd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Kendall Haddigan</title>
+  <style>path{fill:#92264E}@media (prefers-color-scheme:dark){path{fill:#F1D5DD}}</style>
+  <path fill="#92264E" fill-rule="evenodd" d="M0 8H8V26L27 8H36V28H56V8H64V56H56V36H36V56H26L8 38V56H0ZM28 16L12 32L28 48Z"/>
 </svg>
