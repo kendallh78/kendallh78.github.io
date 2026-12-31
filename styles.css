@@ -1,4 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap");
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
   --blush: #fae8ec;
@@ -8,8 +19,7 @@
   --skill-plum: #793858;
   --berry: #92264e;
   --line: #dcbac6;
-  --serif: "Instrument Serif", Georgia, serif;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   color: var(--plum);
   background: var(--blush);
   line-height: 1.55;
@@ -35,13 +45,8 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid
 .site-header nav { gap: .25rem; }
 .home-link, .header-icon-link { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--skill-plum); }
 .header-icon-link:hover { color: var(--berry); }
-.home-link { color: var(--berry); }
-.home-link svg { display: block; width: 100%; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-link path { transition: transform 280ms cubic-bezier(.2, .75, .25, 1); }
-  .home-link:hover path:first-child { transform: translateX(-12.5%); }
-  .home-link:hover path:last-child { transform: translateX(12.5%); }
-}
+.home-link { color: var(--berry); width: clamp(44px, 4.2vw, 52px); height: auto; min-height: 44px; }
+.home-link svg { display: block; width: clamp(40px, 4.2vw, 52px); overflow: visible; pointer-events: none; }
 .header-icon-link svg { display: block; width: 1.4rem; height: 1.4rem; }
 .header-icon-link[aria-label="Projects"] svg { width: 1.25rem; height: 1.25rem; }
 .header-icon-link[aria-label="GitHub"] svg { width: 1.0625rem; height: 1.0625rem; }
@@ -51,7 +56,15 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid
   overflow: hidden;
   padding-block: clamp(1.4rem, 2.8vw, 2.25rem) clamp(1.15rem, 2vw, 1.65rem);
 }
-.hero h1 { font-size: clamp(2.75rem, 7.5vw, 6.5rem); line-height: .95; }
+.hero-copy { container-type: inline-size; }
+.hero h1 { font-size: 12cqi; }
+@supports (background-clip: text) {
+  .hero h1 span {
+    background: linear-gradient(var(--berry) .32em, var(--plum) 0);
+    background-clip: text;
+    color: transparent;
+  }
+}
 .hero .intro { max-width: 56ch; margin-block: 1rem; font-size: clamp(1rem, 1.5vw, 1.1rem); }
 .hero-crease {
   height: 1px;
@@ -59,10 +72,9 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid
   background: var(--skill-plum);
   transform-origin: left center;
 }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; }
-h1 { font-size: clamp(4.4rem, 11vw, 9.5rem); letter-spacing: -.05em; line-height: .82; }
-h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); letter-spacing: -.025em; }
-h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
+h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; font-weight: 815; letter-spacing: -.04em; line-height: 1.15; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
+h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-height: 1.2; }
 .eyebrow { color: var(--berry); font-size: .8125rem; font-weight: 600; letter-spacing: .045em; }
 .hero .eyebrow { margin-bottom: .65rem; }
 .case-header .eyebrow { margin-bottom: 1rem; }
@@ -321,8 +333,6 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .project-copy { display: grid; align-content: start; gap: .65rem; padding: 1rem 1.1rem 1.3rem; }
 .project-copy a { justify-self: start; font-weight: 600; }
 .project-skills { color: var(--skill-plum); font-size: .875rem; font-weight: 600; line-height: 1.5; }
-.skill-separator { margin-inline: .35em; }
-.skill-pause { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .25rem; }
 .project-copy .project-arrow {
   display: grid;
@@ -361,7 +371,7 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
 .comparison img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 43%; }
 .comparison-layer { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 .comparison-line { position: absolute; inset-block: 0; left: var(--split); width: 2px; background: var(--rose-pink); transform: translateX(-50%); }
-.image-label { position: absolute; bottom: .5rem; font: 600 .75rem/1.4 "Inter", sans-serif; padding: .15rem .4rem; background: var(--plum); color: var(--cream); }
+.image-label { position: absolute; bottom: .5rem; font: 600 .75rem/1.4 "DM Sans", sans-serif; padding: .15rem .4rem; background: var(--plum); color: var(--cream); }
 .image-label-left { left: .5rem; }
 .image-label-right { right: .5rem; }
 .compare-control:not([hidden]) { display: flex; gap: .4rem .65rem; align-items: center; flex-wrap: wrap; }
@@ -427,10 +437,10 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
   padding: 0;
   list-style: none;
 }
-.archive-grid li { padding: .75rem .95rem; background: var(--cream); border: 1px solid var(--line); }
+.archive-grid > li { padding: .75rem .95rem; background: var(--cream); border: 1px solid var(--line); }
 .archive-grid a { color: var(--plum); font-weight: 600; }
 .archive-grid a:hover { color: var(--berry); }
-.archive-grid .project-skills { display: block; margin-top: .2rem; }
+.archive-grid .project-skills, .case-method .project-skills { margin-top: .6rem; }
 @media (max-width: 36rem) {
   .archive-grid { grid-template-columns: 1fr; }
 }

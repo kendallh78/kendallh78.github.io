@@ -1,3 +1,73 @@
+function animateHomeLink(link) {
+  const [left, right, base, roof, beam] = link.querySelectorAll("polygon");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let progress = 0;
+  let frame;
+  let hovered = false;
+
+  function draw(t) {
+    const smooth = (start, end) => {
+      const x = Math.max(0, Math.min(1, (t - start) / (end - start)));
+      return x * x * (3 - 2 * x);
+    };
+    const k = smooth(0, .83);
+    const h = smooth(.05, .94);
+    const bar = smooth(.02, .78);
+    const stem = smooth(.12, 1);
+
+    const top = 10 + 15 * h;
+    const bottom = 54 + 6 * h;
+    left.setAttribute("points", [28 - 17 * h, top, 36 - 18 * h, top, 36 - 18 * h, bottom, 28 - 17 * h, bottom]);
+    right.setAttribute("points", [56 - 10 * h, top, 64 - 11 * h, top, 64 - 11 * h, bottom, 56 - 10 * h, bottom]);
+
+    const width = 14 + 2 * bar;
+    const thickness = 4 - .5 * bar;
+    base.setAttribute("transform", `translate(${46 - 14 * h} ${32 + 24.5 * bar})`);
+    base.setAttribute("points", [-width, -thickness, width, -thickness, width, thickness, -width, thickness]);
+
+    roof.setAttribute("transform", `translate(${8 + 24 * k} ${32 - 24 * smooth(0, .64)}) rotate(${90 * k})`);
+    roof.setAttribute("points", [
+      -5, 0, 19, -22 - 9 * k, 28 - 4 * k, -22 - 5 * k,
+      5 - k, -.5 + .5 * k, 28 - 4 * k, 22 + 5 * k, 18 + k, 22 + 9 * k
+    ]);
+
+    const halfWidth = 4 - .5 * stem;
+    const halfHeight = 22 - 4 * stem;
+    beam.setAttribute("transform", `translate(${4 + 28 * stem} ${32 - 4.5 * stem}) rotate(${90 * stem})`);
+    beam.setAttribute("points", [-halfWidth, -halfHeight, halfWidth, -halfHeight, halfWidth, halfHeight, -halfWidth, halfHeight]);
+  }
+
+  function update() {
+    cancelAnimationFrame(frame);
+    const from = progress;
+    const to = hovered || link.matches(":focus-visible") ? 1 : 0;
+    const duration = Math.abs(to - from) * (to ? 610 : 480);
+    const start = performance.now();
+    function tick() {
+      const elapsed = performance.now() - start;
+      const fraction = reducedMotion.matches || !duration ? 1 : Math.min(1, elapsed / duration);
+      progress = from + (to - from) * fraction;
+      draw(progress);
+      if (fraction < 1) frame = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  link.addEventListener("pointerenter", event => {
+    if (event.pointerType === "touch") return;
+    hovered = true;
+    update();
+  });
+  link.addEventListener("pointerleave", () => {
+    hovered = false;
+    update();
+  });
+  link.addEventListener("focus", update);
+  link.addEventListener("blur", update);
+}
+
+animateHomeLink(document.querySelector(".home-link"));
+
 for (const slider of document.querySelectorAll("input[data-comparison-label]")) {
   const comparison = document.getElementById(slider.getAttribute("aria-controls"));
   const control = slider.closest(".compare-control");
