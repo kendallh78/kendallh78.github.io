@@ -100,7 +100,11 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .project { border: 1px solid var(--line); background: var(--cream); min-width: 0; }
 .project-image { aspect-ratio: 1.7; overflow: hidden; }
-.project-image-agent { position: relative; background: #16221f; }
+.project-image-agent {
+  position: relative;
+  container-type: inline-size;
+  background: #16221f;
+}
 .project-image-travel { position: relative; background: #0c2923; }
 .project-image-agent img, .project-image-travel :is(img, canvas) {
   position: absolute;
@@ -108,6 +112,16 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.project-image-agent img {
+  --graphic-width: 85;
+  padding-inline: calc((100 - var(--graphic-width)) * .5%);
+  /* Continue the GIF's 68px dot grid across the margins. */
+  --dot-spacing: calc(var(--graphic-width) * 1cqi * 68 / 1016);
+  --dot-offset: calc(50% + var(--dot-spacing) / 2);
+  background: radial-gradient(circle, #43544e .23cqi, transparent .33cqi);
+  background-size: var(--dot-spacing) var(--dot-spacing);
+  background-position: var(--dot-offset) var(--dot-offset);
 }
 .project-autopsy {
   --autopsy-art: #f1d5dd;
