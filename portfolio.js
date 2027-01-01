@@ -75,6 +75,47 @@ function animateHomeLink(link) {
 
 animateHomeLink(document.querySelector(".home-link"));
 
+const scores = document.querySelector(".study-scores");
+if (scores) {
+  const options = document.querySelector(".review-options");
+  const rows = Array.from(scores.children);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function updateScores(outcome, animate) {
+    // Capture the current positions, including any movement from a previous selection.
+    const positions = new Map(rows.map(row => [row, {
+      top: row.getBoundingClientRect().top,
+      width: getComputedStyle(row.querySelector("span"), "::before").width
+    }]));
+    const rate = row => Number(row.dataset[outcome] ?? -1);
+    rows.sort((a, b) => rate(b) - rate(a));
+    for (const row of rows) {
+      row.getAnimations().forEach(animation => animation.cancel());
+      row.style.setProperty("--score", positions.get(row).width);
+      scores.append(row);
+    }
+
+    // Measure the reordered rows before changing the fill so it can transition.
+    const offsets = rows.map(row => positions.get(row).top - row.getBoundingClientRect().top);
+    rows.forEach((row, index) => {
+      const value = rate(row);
+      row.style.setProperty("--score", Math.max(0, value) + "%");
+      row.classList.toggle("unreported", value < 0);
+      row.querySelector("dd").lastChild.textContent = value < 0 ? "N/A" : value + "%";
+      const offset = offsets[index];
+      if (!animate || reducedMotion.matches || !offset) return;
+      row.animate(
+        [{ transform: `translateY(${offset}px)` }, { transform: "translateY(0)" }],
+        { duration: 480, easing: "cubic-bezier(.22, .8, .24, 1)" }
+      );
+    });
+  }
+
+  updateScores(options.querySelector(":checked").value, false);
+  scores.classList.add("is-animated");
+  options.addEventListener("change", event => updateScores(event.target.value, true));
+}
+
 for (const slider of document.querySelectorAll("input[data-comparison-label]")) {
   const comparison = document.getElementById(slider.getAttribute("aria-controls"));
   const control = slider.closest(".compare-control");

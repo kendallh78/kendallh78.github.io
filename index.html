@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=kh-block">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=kh-block">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=kh-block">
-  <link rel="stylesheet" href="./styles.css?v=title-links">
+  <link rel="stylesheet" href="./styles.css?v=financebench-frame">
   <script src="./portfolio.js?v=kh-eaves" defer></script>
   <script type="module" src="./so-where-tile.js?v=hover-ripples"></script>
 </head>
@@ -165,22 +165,46 @@
           </div>
         </article>
         <article class="project">
-          <div class="project-image project-image-paper">
-            <img class="financebench-transition" src="./images/Financial%20Questions%20LLMs.png" alt="Figure from the FinanceBench project" loading="lazy">
-          </div>
+          <figure class="project-image financebench-chart" aria-label="FinanceBench results across 150 questions per model">
+            <div class="financebench-transition">
+              <div class="chart-key">
+                <span>Correct</span>
+                <span>Incorrect</span>
+                <span>No answer</span>
+                <span>Unaccounted for</span>
+                <strong>% correct</strong>
+              </div>
+              <dl class="chart-rows">
+                <dt>Claude 3</dt>
+                <dd><span class="chart-bar" style="--correct: 118; --incorrect: 29; --unanswered: 3" role="img" aria-label="118 correct, 29 incorrect, 3 unanswered"></span>79%</dd>
+                <dt>Claude 2</dt>
+                <dd><span class="chart-bar" style="--correct: 114; --incorrect: 32; --unanswered: 4" role="img" aria-label="114 correct, 32 incorrect, 4 unanswered"></span>76%</dd>
+                <dt>Llama 3</dt>
+                <dd><span class="chart-bar" style="--correct: 62; --incorrect: 81; --unanswered: 7" role="img" aria-label="62 correct, 81 incorrect, 7 unanswered"></span>41%</dd>
+                <dt>Llama 2</dt>
+                <dd><span class="chart-bar" style="--correct: 29; --incorrect: 104; --unanswered: 17" role="img" aria-label="29 correct, 104 incorrect, 17 unanswered"></span>19%</dd>
+                <dt>GPT-4 Turbo</dt>
+                <dd><span class="chart-bar" style="--correct: 14; --incorrect: 5; --unanswered: 126" role="img" aria-label="14 correct, 5 incorrect, 126 unanswered, 5 unaccounted for"></span>9%</dd>
+                <dt>GPT-4</dt>
+                <dd><span class="chart-bar" style="--correct: 0; --incorrect: 9; --unanswered: 141" role="img" aria-label="Correct count unavailable, 9 incorrect, 141 unanswered"></span>N/A</dd>
+              </dl>
+              <p>GPT-4 Turbo · 14 correct · 5 incorrect · 126 unanswered · 5 unaccounted for</p>
+            </div>
+          </figure>
           <div class="project-copy">
-            <p class="eyebrow">LLM evaluation</p>
+            <p class="eyebrow">Retrieval-Augmented Generation · LLM Evaluation</p>
             <h3>
               <a class="project-title" href="./financebench.html" aria-label="Open FinanceBench case study">
                 FinanceBench
                 <span class="project-arrow" aria-hidden="true">→</span>
               </a>
             </h3>
-            <p>Compared how language models answer questions grounded in financial documents.</p>
+            <p>Evaluated six language model configurations on financial question answering using retrieval-augmented generation and human-in-the-loop assessment. Compared model responses against reference answers and supporting financial documents.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
-              <li>LLM Evaluation</li>
-              <li>Benchmark Design</li>
-              <li>Financial Question Answering</li>
+              <li>LangChain</li>
+              <li>ChromaDB</li>
+              <li>RAG</li>
+              <li>Human-in-the-Loop</li>
             </ul>
           </div>
         </article>
@@ -240,7 +264,7 @@
         <p>I also worked on end-to-end simulation and workflow migration across application versions, collaborated with cross-functional engineering teams, and investigated and resolved production issues involving Azure App Services and SQL Server.</p>
       </div>
     </section>
-    <details class="archive">
+    <details class="archive" id="more-projects">
       <summary>More projects</summary>
       <ul class="archive-grid" role="list">
         <li>
@@ -253,7 +277,7 @@
           </ul>
         </li>
         <li>
-          <a href="https://docs.google.com/presentation/d/1i0IDJRD3Fgem1OZl95vP1CrycOi2n9uCUO3fP23TTro/edit?usp=sharing">Uber Business Analysis</a>
+          <a href="./uber.html#slides">Uber Business Analysis</a>
           <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
             <li>Exploratory Data Analysis</li>
             <li>Business Analytics</li>
