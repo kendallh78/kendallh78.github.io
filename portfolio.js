@@ -48,7 +48,7 @@ function animateHomeLink(link) {
     cancelAnimationFrame(frame);
     const from = progress;
     const to = hovered || link.matches(":focus-visible") ? 1 : 0;
-    const duration = Math.abs(to - from) * (to ? 610 : 480);
+    const duration = Math.abs(to - from) * (to ? 360 : 280);
     const start = performance.now();
     function tick() {
       const elapsed = performance.now() - start;
