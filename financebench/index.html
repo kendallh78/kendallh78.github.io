@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinanceBench | Kendall Haddigan</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png?v=kh-block">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=kh-block">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=kh-block">
+  <link rel="stylesheet" href="../styles.css?v=study-motion">
+  <script src="../portfolio.js?v=kh-quick" defer></script>
+</head>
+<body class="study-page financebench">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="home-link" href="../" aria-label="Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
+        <polygon points="28 10 36 10 36 54 28 54"/>
+        <polygon points="56 10 64 10 64 54 56 54"/>
+        <polygon transform="translate(46 32)" points="-14 -4 14 -4 14 4 -14 4"/>
+        <polygon transform="translate(8 32)" points="-5 0 19 -22 28 -22 5 -.5 28 22 18 22"/>
+        <polygon transform="translate(4 32)" points="-4 -22 4 -22 4 22 -4 22"/>
+      </svg>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="../#work" class="header-icon-link" aria-label="Projects" title="Projects"><svg viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></a>
+      <a href="../#about" class="header-icon-link" aria-label="About" title="About"><svg viewBox="0 .25 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></a>
+      <a href="https://github.com/kendallh78" class="header-icon-link" aria-label="GitHub" title="GitHub"><svg viewBox="0 -.2 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.67 7.67 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap case-study" id="main">
+    <header class="case-header">
+      <p class="eyebrow">LLM evaluation &nbsp;·&nbsp; Financial question answering</p>
+      <h1>FinanceBench</h1>
+      <div class="study-intro">
+        <p class="intro">Can a language model find the right evidence in a company filing and use it to answer a financial question? We compared six model configurations and reviewed their answers against the source material.</p>
+        <a class="button" href="../financebench.pdf" download>Download paper ↓</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="workflow-title">
+      <h2 id="workflow-title">From filing to answer</h2>
+      <ol class="study-steps">
+        <li>
+          <h3>Index filings</h3>
+          <p>Store document embeddings in ChromaDB with the company, reporting period and filing type.</p>
+        </li>
+        <li>
+          <h3>Retrieve evidence</h3>
+          <p>Search the index for passages related to the financial question.</p>
+        </li>
+        <li>
+          <h3>Generate an answer</h3>
+          <p>Give the model the question and retrieved passages so it can answer from the filing.</p>
+        </li>
+        <li>
+          <h3>Review the result</h3>
+          <p>Compare the response with the reference answer and check whether the filing supports it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="study-review" aria-labelledby="review-title">
+      <header>
+        <h2 class="eyebrow" id="review-title">Human review &nbsp; / &nbsp; 3M</h2>
+        <div class="review-options" role="radiogroup" aria-label="Review outcome">
+          <label><input type="radio" name="outcome" value="incorrect" checked>Incorrect</label>
+          <label><input type="radio" name="outcome" value="correct">Correct</label>
+          <label><input type="radio" name="outcome" value="unanswered">No answer</label>
+        </div>
+      </header>
+      <div aria-live="polite">
+        <article data-outcome="incorrect">
+          <h3>What did 3M spend on capital expenditures in fiscal 2018?</h3>
+          <div class="review-answers">
+            <div>
+              <h4>Llama 2 response</h4>
+              <p>$915 million. The model combined equipment purchases with proceeds from business sales and other investing activities.</p>
+            </div>
+            <div>
+              <h4>Reference answer</h4>
+              <p>$1,577 million. The question asks for capital expenditures alone.</p>
+            </div>
+          </div>
+          <p class="study-source">Paraphrased from Figure 9 · FinanceBench question 03029</p>
+        </article>
+        <article data-outcome="correct">
+          <h3>Has 3M paid dividends consistently?</h3>
+          <div class="review-answers">
+            <div>
+              <h4>Llama 3 response</h4>
+              <p>Yes. 3M has paid dividends since 1916 and increased its dividend for 65 consecutive years.</p>
+            </div>
+            <div>
+              <h4>Reference answer</h4>
+              <p>Yes. 3M paid dividends regularly and raised its dividend per share for 65 consecutive years.</p>
+            </div>
+          </div>
+          <p class="study-source">Paraphrased from Figure 8 · FinanceBench question 01858</p>
+        </article>
+        <article data-outcome="unanswered">
+          <h3>Did 3M’s quick ratio indicate healthy liquidity in Q2 2023?</h3>
+          <div class="review-answers">
+            <div>
+              <h4>Llama 2 response</h4>
+              <p>The model explained how to interpret a quick ratio but said it lacked the financial data to assess 3M’s liquidity.</p>
+            </div>
+            <div>
+              <h4>Reference answer</h4>
+              <p>No. At the end of June 2023, 3M’s quick ratio was 0.96, just below the benchmark of 1.</p>
+            </div>
+          </div>
+          <p class="study-source">Paraphrased from Figure 7 · FinanceBench question 00807</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="study-results" aria-label="Model results" aria-live="polite">
+      <div class="study-summaries">
+        <div data-outcome="incorrect">
+          <h2>Incorrect answers</h2>
+          <p>Llama 2 answered 104 of 150 questions incorrectly, the most of any model. Llama 3 gave 81 incorrect answers, 23 fewer than Llama 2.</p>
+          <p class="study-source">Figure 10, page 8 · 104 of 150 rounds to 69%. The paper reports 70%.</p>
+        </div>
+        <div data-outcome="correct">
+          <h2>Correct answers</h2>
+          <p>Claude 3 answered 118 questions correctly, four more than Claude 2. The two models had the highest reported scores in this study.</p>
+          <p class="study-source">Reported correct-answer rates · Figure 10, page 8</p>
+        </div>
+        <div data-outcome="unanswered">
+          <h2>No answer</h2>
+          <p>GPT-4 left 141 of 150 questions unanswered, the most of any model. GPT-4 Turbo left 126 unanswered and Claude 3 left just three.</p>
+          <p class="study-source">Figure 10, page 8 · 126 of 150 is 84%. The paper reports 88%.</p>
+        </div>
+      </div>
+      <dl class="study-scores">
+        <div data-incorrect="69" data-correct="19" data-unanswered="11">
+          <dt>Llama 2</dt><dd><span></span>69%</dd>
+        </div>
+        <div data-incorrect="54" data-correct="41" data-unanswered="5">
+          <dt>Llama 3</dt><dd><span></span>54%</dd>
+        </div>
+        <div data-incorrect="21" data-correct="76" data-unanswered="3">
+          <dt>Claude 2</dt><dd><span></span>21%</dd>
+        </div>
+        <div data-incorrect="19" data-correct="79" data-unanswered="2">
+          <dt>Claude 3</dt><dd><span></span>19%</dd>
+        </div>
+        <div data-incorrect="6" data-unanswered="94">
+          <dt>GPT-4</dt><dd><span></span>6%</dd>
+        </div>
+        <div data-incorrect="3" data-correct="9" data-unanswered="84">
+          <dt>GPT-4 Turbo</dt><dd><span></span>3%</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a href="../#work">Back to projects</a>
+    <a href="../financebench.pdf">Read paper ↗</a>
+  </footer>
+</body>
+</html>

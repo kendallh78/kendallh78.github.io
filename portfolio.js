@@ -75,6 +75,23 @@ function animateHomeLink(link) {
 
 animateHomeLink(document.querySelector(".home-link"));
 
+const agentTile = document.querySelector("#worth-the-agent-project");
+if (agentTile) {
+  const cover = agentTile.querySelector("img");
+  const still = cover.src;
+  const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+  const reset = () => { cover.src = still; };
+
+  agentTile.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch" && motion.matches) {
+      cover.src = cover.dataset.animation;
+    }
+  });
+  agentTile.addEventListener("pointerleave", reset);
+  agentTile.addEventListener("pointercancel", reset);
+  motion.addEventListener("change", reset);
+}
+
 const scores = document.querySelector(".study-scores");
 if (scores) {
   const options = document.querySelector(".review-options");

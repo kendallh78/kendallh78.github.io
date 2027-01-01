@@ -2,87 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skin Lesion Classification | Kendall Haddigan</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=kh-block">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=kh-block">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=kh-block">
-  <link rel="stylesheet" href="./styles.css?v=lesion-layout">
-  <script src="./portfolio.js?v=kh-quick" defer></script>
+  <link rel="canonical" href="./skin-lesion/">
+  <script>location.replace("./skin-lesion/" + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=./skin-lesion/"></noscript>
 </head>
-<body class="study-page lesion-study">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="home-link" href="./index.html" aria-label="Home">
-      <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
-        <polygon points="28 10 36 10 36 54 28 54"/>
-        <polygon points="56 10 64 10 64 54 56 54"/>
-        <polygon transform="translate(46 32)" points="-14 -4 14 -4 14 4 -14 4"/>
-        <polygon transform="translate(8 32)" points="-5 0 19 -22 28 -22 5 -.5 28 22 18 22"/>
-        <polygon transform="translate(4 32)" points="-4 -22 4 -22 4 22 -4 22"/>
-      </svg>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="./index.html#work" class="header-icon-link" aria-label="Projects" title="Projects"><svg viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></a>
-      <a href="./index.html#about" class="header-icon-link" aria-label="About" title="About"><svg viewBox="0 .25 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></a>
-      <a href="https://github.com/kendallh78" class="header-icon-link" aria-label="GitHub" title="GitHub"><svg viewBox="0 -.2 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.67 7.67 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-    </nav>
-  </header>
-  <main class="wrap case-study" id="main">
-    <header class="case-header">
-      <p class="eyebrow">Computer vision &nbsp;·&nbsp; Transfer learning</p>
-      <h1>Skin Lesion Classification</h1>
-      <div class="study-intro">
-        <p class="intro">This project compares two approaches to classifying dermoscopic images as benign or malignant, from image preprocessing to the final decision threshold.</p>
-        <a class="button" href="https://github.com/kendallh78/Skin-Cancer-Image-Classification">View on GitHub</a>
-      </div>
-    </header>
-
-    <section class="lesion-preprocessing" aria-labelledby="preprocessing-title">
-      <figure>
-        <div class="comparison lesion-transition" id="lesion-comparison">
-          <img src="./images/lesion-after.png" alt="Lesion image after hair removal">
-          <img class="comparison-layer" src="./images/lesion-before.png" alt="Original lesion image with hair visible">
-          <span class="comparison-line" aria-hidden="true"></span>
-          <span class="image-label image-label-left" aria-hidden="true">Original</span>
-          <span class="image-label image-label-right" aria-hidden="true">Preprocessed</span>
-          <div class="compare-control image-compare-control" hidden>
-            <span class="comparison-handle" aria-hidden="true">↔</span>
-            <input id="lesion-split" type="range" min="0" max="100" value="52" aria-label="Compare preprocessing" aria-controls="lesion-comparison" data-comparison-label="original image" aria-valuetext="52% original image">
-          </div>
-        </div>
-        <figcaption>Drag the divider to compare the same image before and after hair removal.</figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">Image preprocessing &nbsp; / &nbsp; OpenCV</p>
-        <h2 id="preprocessing-title">Removing hair</h2>
-        <p>Dark strands can cross the lesion and obscure its edges. The preprocessing pipeline isolates those strands and fills in the affected pixels.</p>
-        <ol>
-          <li><strong>Detect.</strong> A black-hat filter highlights thin, dark features against lighter skin.</li>
-          <li><strong>Mask.</strong> A threshold turns the filter response into a binary mask of likely hair pixels.</li>
-          <li><strong>Fill.</strong> Telea inpainting estimates replacement colors from neighboring pixels.</li>
-        </ol>
-      </div>
-    </section>
-
-    <div class="lesion-methods">
-      <section aria-labelledby="training-title">
-        <p class="eyebrow">Model training &nbsp; / &nbsp; PyTorch</p>
-        <h2 id="training-title">EfficientNet-B0 and ResNet18</h2>
-        <p>The pipeline supports two pretrained networks for binary classification. Training uses image augmentation and monitors validation performance to decide when to stop.</p>
-        <a href="https://github.com/kendallh78/Skin-Cancer-Image-Classification/blob/main/model.py">Model code</a>
-      </section>
-      <section aria-labelledby="evaluation-title">
-        <p class="eyebrow">Evaluation &nbsp; / &nbsp; ROC analysis</p>
-        <h2 id="evaluation-title">Choosing a decision threshold</h2>
-        <p>Lowering the cutoff can catch more malignant examples while flagging more benign ones. The exploratory analysis selects the cutoff with the largest gap between true and false positive rates on the test set.</p>
-        <a href="https://github.com/kendallh78/Skin-Cancer-Image-Classification/blob/main/postprocess.py#L4-L15">Threshold calculation</a>
-      </section>
-    </div>
-  </main>
-  <footer class="site-footer wrap">
-    <a href="./index.html#work">Back to projects</a>
-    <span>Research project only</span>
-  </footer>
+<body>
+  <a href="./skin-lesion/">Skin Lesion Classification</a>
 </body>
 </html>
