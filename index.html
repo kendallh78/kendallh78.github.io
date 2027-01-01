@@ -8,8 +8,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=kh-block">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=kh-block">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=kh-block">
-  <link rel="stylesheet" href="./styles.css?v=kh-block">
-  <script src="./portfolio.js?v=kh-home" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=title-links">
+  <script src="./portfolio.js?v=kh-eaves" defer></script>
   <script type="module" src="./so-where-tile.js?v=hover-ripples"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
         <p class="eyebrow">Data Science · Machine Learning · Software Engineering</p>
         <h1 id="name">kendall hadd<span>i</span>gan</h1>
         <div class="hero-crease" aria-hidden="true"></div>
-        <p class="intro">My background is in data science and machine learning, with professional experience building full-stack ML applications.</p>
+        <p class="intro">I’m an AI engineer with a background in data science and experience building full-stack machine learning applications.</p>
         <a class="button" href="#work">Explore projects</a>
       </div>
     </section>
@@ -45,37 +45,41 @@
       <div class="project-grid">
         <article class="project project-autopsy">
           <div class="project-image project-image-autopsy" role="img" aria-label="The LLM identifies a locked account. Model Autopsy isolates an invalid issue ID to preprocessing. Restoring the ID recovers automatic handling for this ticket.">
-            <p class="request"><small>Support ticket</small><strong>“My account is locked.”</strong></p>
-            <div>
-              <div class="step-notes">
-                <span class="issue-note">Issue labeled</span>
-                <div class="note-window">
-                  <div class="note-slide identified-slide"><span class="fault-note">Defect identified</span></div>
-                  <div class="note-slide isolated-slide"><span class="fault-note">Cause isolated</span></div>
-                  <div class="note-slide recovered-slide"><span class="fault-note recovered">Recovered</span></div>
+            <div class="autopsy-diagram">
+              <p class="request"><small>Support ticket</small><strong>“My account is locked.”</strong></p>
+              <div>
+                <div class="step-notes">
+                  <span class="issue-note">Issue labeled</span>
+                  <div class="note-window">
+                    <div class="note-slide identified-slide"><span class="fault-note">Defect identified</span></div>
+                    <div class="note-slide isolated-slide"><span class="fault-note">Cause isolated</span></div>
+                    <div class="note-slide recovered-slide"><span class="fault-note recovered">Recovered</span></div>
+                  </div>
                 </div>
+                <ol class="flow">
+                  <li>Ticket</li>
+                  <li>LLM</li>
+                  <li class="preprocess">
+                    <span class="preprocess-node" aria-hidden="true">
+                      <span class="preprocess-mark fault"></span>
+                      <span class="preprocess-mark fixed"></span>
+                    </span>
+                    <span>Preprocess</span>
+                  </li>
+                  <li>Route</li>
+                </ol>
+                <div class="routes"><span class="automate">Automate</span><span class="review">Human review</span></div>
               </div>
-              <ol class="flow">
-                <li>Ticket</li>
-                <li>LLM</li>
-                <li class="preprocess">
-                  <span class="preprocess-node" aria-hidden="true">
-                    <span class="preprocess-mark fault"></span>
-                    <span class="preprocess-mark fixed"></span>
-                  </span>
-                  <span>Preprocess</span>
-                </li>
-                <li>Route</li>
-              </ol>
-              <div class="routes"><span class="automate">Automate</span><span class="review">Human review</span></div>
             </div>
           </div>
           <div class="project-copy">
             <p class="eyebrow">ML Pipeline Debugging · Root-Cause Analysis · LLM Evaluation</p>
-            <div class="project-title">
-              <h3>Model Autopsy</h3>
-              <a class="project-arrow" href="https://kendallh78.github.io/model-autopsy/site/" aria-label="Open the interactive Model Autopsy investigation"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="https://kendallh78.github.io/model-autopsy/site/" aria-label="Open the interactive Model Autopsy investigation">
+                Model Autopsy
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>An interactive tool for investigating failures in an LLM-to-ML support routing pipeline. Uses controlled experiments to isolate the effects of prompt changes, preprocessing defects, and shifting ticket distributions, with additional tests for competing causes and inconclusive evidence.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>Databricks</li>
@@ -91,10 +95,12 @@
           </div>
           <div class="project-copy">
             <p class="eyebrow">Agentic Systems · Benchmark Design · Accuracy–Cost Tradeoffs</p>
-            <div class="project-title">
-              <h3>Worth the Agent?</h3>
-              <a class="project-arrow" href="https://kendallh78.github.io/worth-the-agent/" aria-label="Open the Worth the Agent? case study"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="https://kendallh78.github.io/worth-the-agent/" aria-label="Open the Worth the Agent? case study">
+                Worth the Agent?
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>I built and benchmarked four approaches to investigating ML evaluation problems, from deterministic checks to a LangGraph agent. Using hard-drive failure and subscription churn models, I compared which issues each approach detected, what evidence it missed, and the cost of reaching a decision.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>LangGraph</li>
@@ -111,10 +117,12 @@
           </div>
           <div class="project-copy">
             <p class="eyebrow">Travel Search · Route Planning · Fare Comparison</p>
-            <div class="project-title">
-              <h3>So… Where?</h3>
-              <a class="project-arrow" href="./so-where/" aria-label="Open the So… Where? trip planner"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="./so-where/" aria-label="Open the So… Where? trip planner">
+                So… Where?
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>A multi-country travel discovery engine that uses beam search and dynamic programming to optimize routes, departure dates and stay lengths within a 24-request API budget. Evaluated against exhaustive reference solutions across 1,100 synthetic searches, finding qualifying trips in 96.4% of eligible test markets at the 24-request limit.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>Node.js</li>
@@ -124,10 +132,14 @@
             </ul>
           </div>
         </article>
-        <article class="project project-satellite">
+        <article class="project">
           <div class="comparison project-image satellite-transition" id="satellite-comparison">
-            <img src="./images/satellite-144.png" alt="Lower-resolution satellite crop with two annotated planes">
-            <img class="comparison-layer" src="./images/satellite-1152.png" alt="Higher-resolution view of the same scene">
+            <div class="comparison-images">
+              <img src="./images/satellite-144.png" alt="Lower-resolution satellite crop with two annotated planes">
+              <div class="comparison-layer">
+                <img src="./images/satellite-1152.png" alt="Higher-resolution view of the same scene">
+              </div>
+            </div>
             <span class="comparison-line" aria-hidden="true"></span>
             <span class="image-label image-label-left" aria-hidden="true">1152 px</span>
             <span class="image-label image-label-right" aria-hidden="true">144 px</span>
@@ -138,10 +150,12 @@
           </div>
           <div class="project-copy">
             <p class="eyebrow">Computer Vision · ML Optimization · Research</p>
-            <div class="project-title">
-              <h3>Satellite Object Detection</h3>
-              <a class="project-arrow" href="./satellite.html#slides" aria-label="View Satellite Object Detection slides"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="./satellite.html#slides" aria-label="View Satellite Object Detection slides">
+                Satellite Object Detection
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>Developed a reusable computer vision pipeline to evaluate how satellite image resolution affects object detection accuracy and computational efficiency. Coauthored published research showing a 71% reduction in pixel data while retaining 88% of detection performance across the 15 top-performing object classes.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>Python</li>
@@ -156,10 +170,12 @@
           </div>
           <div class="project-copy">
             <p class="eyebrow">LLM evaluation</p>
-            <div class="project-title">
-              <h3>FinanceBench</h3>
-              <a class="project-arrow" href="./financebench.html" aria-label="Open FinanceBench case study"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="./financebench.html" aria-label="Open FinanceBench case study">
+                FinanceBench
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>Compared how language models answer questions grounded in financial documents.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>LLM Evaluation</li>
@@ -170,8 +186,12 @@
         </article>
         <article class="project">
           <div class="comparison project-image lesion-transition" id="lesion-comparison">
-            <img src="./images/lesion-after.png" alt="Lesion image after hair removal">
-            <img class="comparison-layer" src="./images/lesion-before.png" alt="Original lesion image with hair visible">
+            <div class="comparison-images">
+              <img src="./images/lesion-after.png" alt="Lesion image after hair removal">
+              <div class="comparison-layer">
+                <img src="./images/lesion-before.png" alt="Original lesion image with hair visible">
+              </div>
+            </div>
             <span class="comparison-line" aria-hidden="true"></span>
             <span class="image-label image-label-left" aria-hidden="true">Original</span>
             <span class="image-label image-label-right" aria-hidden="true">Preprocessed</span>
@@ -182,10 +202,12 @@
           </div>
           <div class="project-copy">
             <p class="eyebrow">Transfer learning</p>
-            <div class="project-title">
-              <h3>Skin Lesion Classification</h3>
-              <a class="project-arrow" href="./skin-lesion.html" aria-label="Open Skin Lesion Classification case study"><span aria-hidden="true">→</span></a>
-            </div>
+            <h3>
+              <a class="project-title" href="./skin-lesion.html" aria-label="Open Skin Lesion Classification case study">
+                Skin Lesion Classification
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </h3>
             <p>Preprocessed lesion images and evaluated classifiers using EfficientNet and ResNet18.</p>
             <ul class="project-skills project-skill-pills" role="list" aria-label="Project skills">
               <li>Image Preprocessing</li>
@@ -199,12 +221,23 @@
     </section>
     <section class="profile-section" id="about" aria-labelledby="about-title">
       <h2 id="about-title">about</h2>
+      <div class="profile-details">
+        <div>
+          <h3>Education</h3>
+          <p>Worcester Polytechnic Institute<br>
+            M.S. Artificial Intelligence,&nbsp;2024<br>
+            B.S. Data Science,&nbsp;2024</p>
+        </div>
+        <div>
+          <h3>Publication</h3>
+          <p><a href="https://doi.org/10.1007/978-3-032-15638-9_28">Determining Optimal Pixel Resolution for Object Detection in Satellite Imagery&nbsp;<span aria-hidden="true">↗</span></a><br>
+            Springer · IJCCI 2025</p>
+        </div>
+      </div>
       <div>
-        <p>My interest in statistics and machine learning led me to pursue a B.S. in Data Science and an M.S. in Artificial Intelligence at Worcester Polytechnic Institute.</p>
-        <p>I enjoy understanding patterns in data, experimenting with models, and finding ways to turn technical ideas into practical solutions. That interest has carried into my professional experience, where I've worked across machine learning workflows, full-stack application development, and production systems.</p>
-        <p>I'm particularly drawn to opportunities that combine analytical problem-solving with hands-on engineering, whether that means developing models, building AI-powered applications, or working with others to solve complex technical challenges.</p>
-        <p>In my previous role, I helped develop enterprise machine learning applications, working across data preprocessing, clustering workflows, full-stack interfaces, and backend integrations.</p>
-        <p>I developed reusable feature transformations, designed configurable ML workflows, and built user-facing features for complex modeling routines. I collaborated across teams to validate simulations and port workflows across application versions. I also investigated and resolved production issues involving Azure, application services, and SQL Server.</p>
+        <p>My background is in data science and artificial intelligence, with a particular interest in how machine learning systems behave in practice. I enjoy designing experiments, understanding model performance, and turning complex analytical problems into useful software.</p>
+        <p>As an AI engineer, I developed enterprise machine learning applications spanning data preprocessing, clustering, and LLM integration. I built reusable feature transformations and developed full-stack interfaces for machine learning workflows.</p>
+        <p>I also worked on end-to-end simulation and workflow migration across application versions, collaborated with cross-functional engineering teams, and investigated and resolved production issues involving Azure App Services and SQL Server.</p>
       </div>
     </section>
     <details class="archive">

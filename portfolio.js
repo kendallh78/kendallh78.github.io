@@ -31,10 +31,17 @@ function animateHomeLink(link) {
       5 - k, -.5 + .5 * k, 28 - 4 * k, 22 + 5 * k, 18 + k, 22 + 9 * k
     ]);
 
+    // At rest the beam spans y=25–32, with its tips at the roof corners on y=27.
     const halfWidth = 4 - .5 * stem;
-    const halfHeight = 22 - 4 * stem;
-    beam.setAttribute("transform", `translate(${4 + 28 * stem} ${32 - 4.5 * stem}) rotate(${90 * stem})`);
-    beam.setAttribute("points", [-halfWidth, -halfHeight, halfWidth, -halfHeight, halfWidth, halfHeight, -halfWidth, halfHeight]);
+    const upperSpan = 22 + (31 * 17 / 19 - 22) * stem;
+    const tipSpan = 22 + 9 * stem;
+    const tipOffset = -halfWidth + 2 * stem;
+    const lowerSpan = 22 + 5 * stem;
+    beam.setAttribute("transform", `translate(${4 + 28 * stem} ${32 - 3.5 * stem}) rotate(${90 * stem})`);
+    beam.setAttribute("points", [
+      -halfWidth, -upperSpan, tipOffset, -tipSpan, halfWidth, -lowerSpan,
+      halfWidth, lowerSpan, tipOffset, tipSpan, -halfWidth, upperSpan
+    ]);
   }
 
   function update() {
