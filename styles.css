@@ -528,7 +528,7 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
 .archive-grid > li { padding: .75rem .95rem; background: var(--cream); border: 1px solid var(--line); }
 .archive-grid a { color: var(--plum); font-weight: 600; }
 .archive-grid a:hover { color: var(--berry); }
-.archive-grid .project-skills, .case-method .project-skills { margin-top: .6rem; }
+.archive-grid .project-skills { margin-top: .6rem; }
 @media (max-width: 36rem) {
   .archive-grid { grid-template-columns: 1fr; }
 }
@@ -539,25 +539,21 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
 .footer-contact svg { display: block; width: 1.4rem; height: 1.4rem; }
 .case-header { padding-block: 2.5rem .6rem; }
 .case-header h1 { font-size: clamp(3.3rem, 9vw, 7rem); line-height: .95; }
-.case-header .project-skills { margin-bottom: 1rem; }
 .case-study figure { width: min(100%, 46rem); }
-.case-image { aspect-ratio: 1.32; border: 1px solid var(--line); }
 .case-slide-player { position: relative; padding-bottom: 36px; }
 .case-slide-player::before { content: ""; display: block; aspect-ratio: 16 / 9; }
 .case-slide-player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .case-slide-player::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--berry); pointer-events: none; }
 .case-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem 2rem; }
 .case-study figcaption { padding-top: .55rem; }
-.case-study figcaption p { margin-top: .6rem; }
-.case-method { max-width: 46rem; padding-block: 2rem; }
-.financebench .wrap { max-width: 69.25rem; }
-.financebench .site-header { padding-block: .9rem; }
-.financebench .home-link { justify-content: start; }
-.financebench .home-link svg { width: 2.55rem; }
-.financebench .header-icon-link { color: var(--berry); }
-.financebench .site-header nav { margin-right: -.7rem; gap: .5rem; }
-.financebench .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .02em; }
-.financebench .case-header {
+.study-page .wrap { max-width: 69.25rem; }
+.study-page .site-header { padding-block: .9rem; }
+.study-page .home-link { justify-content: start; }
+.study-page .home-link svg { width: 2.55rem; }
+.study-page .header-icon-link { color: var(--berry); }
+.study-page .site-header nav { margin-right: -.7rem; gap: .5rem; }
+.study-page .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .02em; }
+.study-page .case-header {
   container-type: inline-size;
   padding-block: 2.4rem 2.1rem;
   border-bottom: 1px solid var(--berry);
@@ -573,7 +569,9 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
 }
 .study-intro .intro { flex: 1 1 30rem; max-width: 46rem; margin: 0; font-size: 1.32rem; line-height: 1.5; }
 .study-intro .button { padding: .85rem 1.35rem; }
-.financebench section { margin-top: 2rem; line-height: 1.5; }
+.study-page .site-footer { font-weight: 650; padding-block: 1.5rem 2.25rem; }
+.study-page section { line-height: 1.5; }
+.financebench section { margin-top: 2rem; }
 .financebench h2:not(.eyebrow) { font-size: clamp(2rem, 4vw, 2.8rem); }
 .financebench h3 { font-size: 1.5rem; font-weight: 720; }
 .study-steps {
@@ -715,9 +713,65 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
     transition: width 480ms cubic-bezier(.22, .8, .24, 1), background-color 280ms ease;
   }
 }
-.financebench .site-footer { font-weight: 650; padding-block: 1.5rem 2.25rem; }
+
+.lesion-study h1 { font-size: clamp(2.5rem, 8cqi, 5.55rem); text-wrap: balance; }
+.lesion-study h2 { font-weight: 725; }
+.lesion-study .study-intro { margin-top: 1.125rem; }
+.lesion-study .study-intro .intro { font-size: 1.2rem; }
+.lesion-preprocessing, .lesion-methods {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  gap: 2rem 5%;
+  margin-top: 2.5rem;
+}
+.lesion-preprocessing figure { padding-top: .25rem; }
+.lesion-preprocessing .comparison { aspect-ratio: 1.65; }
+.lesion-preprocessing .comparison-line { background: var(--cream); }
+.lesion-preprocessing .comparison-handle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  color: var(--berry);
+  font: 700 1.35rem/1 "DM Sans", sans-serif;
+}
+.lesion-preprocessing .image-label {
+  top: .9rem;
+  bottom: auto;
+  padding: .4rem .7rem;
+  font-size: .8125rem;
+}
+.lesion-preprocessing .image-label-left { left: .9rem; }
+.lesion-preprocessing .image-label-right { right: .9rem; }
+.lesion-preprocessing figcaption { font-size: .875rem; color: #694157; }
+.lesion-preprocessing h2 { font-size: clamp(2rem, 4vw, 2.4rem); margin-block: .35rem .9rem; }
+.lesion-preprocessing ol { margin: 1.25rem 0 0; padding: 0; list-style: none; counter-reset: stage; }
+.lesion-preprocessing li {
+  position: relative;
+  counter-increment: stage;
+  padding: .75rem 0 .75rem 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.lesion-preprocessing li::before {
+  content: counter(stage, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--berry);
+  font-weight: 700;
+}
+.lesion-methods {
+  grid-template-columns: repeat(2, 1fr);
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--line);
+  background: #fcf7ef;
+}
+.lesion-methods h2 { font-size: 1.625rem; margin-block: .35rem .65rem; }
+.lesion-methods a { display: inline-block; margin-top: 1rem; font-size: .875rem; font-weight: 700; }
+.lesion-study .site-footer { border: 0; padding-block: 1.35rem 1.85rem; }
+.lesion-study .site-footer span { font-weight: 400; }
 
 @media (max-width: 56rem) {
+  .lesion-preprocessing, .lesion-methods { grid-template-columns: 1fr; }
+  .lesion-preprocessing figure { width: 100%; }
   .study-steps { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .study-steps li { padding-right: 0; }
   .study-steps li:nth-child(2)::after { display: none; }
@@ -726,7 +780,9 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
   .study-results p { max-width: 38rem; }
 }
 @media (max-width: 38rem) {
-  .financebench .case-header { padding-block: 1.75rem; }
+  .study-page .case-header { padding-block: 1.75rem; }
+  .lesion-study .study-intro .intro { font-size: 1.1rem; }
+  .lesion-methods { padding: 1.25rem; }
   .study-intro .intro { font-size: 1.1rem; }
   .study-steps, .review-answers { grid-template-columns: 1fr; }
   .study-steps li { padding-left: 3rem; }
@@ -747,7 +803,6 @@ h3 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); letter-spacing: -.035em; line-he
   .review-answers div + div { border-left: 0; padding: 1rem 0 0; }
   .study-scores > div, .study-scores dd { column-gap: .5rem; }
 }
-.case-method > p { margin-block: .75rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
